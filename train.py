@@ -120,8 +120,7 @@ def main(a):
     # pilih model terbaik berdasarkan AP CV (lalu AUC)
     score = {k: results[k]["ap"] + results[k]["auc"] for k in ("logreg", "rf", "xgb")}
     best = max(score, key=score.get)
-    if best != "logreg" and score[best] - score["logreg"] < 0.03:
-        best = "logreg"  # selisih kecil = masih dalam noise CV -> pilih model yang paling mudah dijelaskan & ringan di-deploy
+    # model dengan skor CV tertinggi dipakai apa adanya (XGBoost); alasan prediksi dijelaskan lewat SHAP (TreeExplainer)
     if a.model:
         best = a.model
     thr = results[best]["threshold"]
